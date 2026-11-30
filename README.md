@@ -11,8 +11,9 @@ TellalBot, Türk e-ticaret sitelerinin ürün bilgilerinin yapay zeka alışveri
 - Sitenin `robots.txt` dosyasını ve `sitemap` dosyalarını okur.
 
 ## Nasıl davranır?
-- **`robots.txt`'e her zaman uyar** (RFC 9309). `robots.txt` geçici olarak erişilemezse (5xx hata) siteyi hiç taramaz.
-- **Site başına en fazla saniyede 1 istek** gönderir; `Crawl-delay` belirtilmişse ona uyar.
+- **`robots.txt`'e her zaman uyar** (RFC 9309). `robots.txt` geçici olarak erişilemezse (5xx veya 429 hatası) siteyi hiç taramaz.
+- **Her alan adına (ör. `www.ornek.com.tr`) en fazla saniyede 1 istek** gönderir; `Crawl-delay` veya `Request-rate` belirtilmişse ona uyar. İstenen bekleme 60 saniyeden uzunsa siteyi taramaz.
+- Çerez saklamaz, oturum açmaz; her istek bağımsızdır.
 - CAPTCHA, Cloudflare doğrulaması veya benzeri bir bot korumasıyla karşılaşırsa **o siteyi atlar**; korumaları aşmaya çalışmaz, IP değiştirmez, kendini başka bir tarayıcı gibi göstermez.
 - **Kişisel veri toplamaz:** yorum yazan kişilerin adları, kullanıcı profilleri veya e-posta adresleri alınmaz. Yorumlardan yalnızca toplam puan ve yorum sayısı okunur.
 - Sayfaların ham içeriği yalnızca analiz için saklanır; hiçbir şekilde yayınlanmaz veya paylaşılmaz.
@@ -39,8 +40,9 @@ TellalBot is the crawler of **Tellal**, a project that measures how well Turkish
 **What it does:** reads publicly available product pages and their structured data (schema.org JSON-LD, microdata, OpenGraph), plus `robots.txt` and sitemaps.
 
 **How it behaves:**
-- Always obeys `robots.txt` (RFC 9309); if `robots.txt` is temporarily unreachable (5xx), the site is not crawled at all.
-- At most **1 request per second per site**; `Crawl-delay` is honoured.
+- Always obeys `robots.txt` (RFC 9309); if `robots.txt` is temporarily unreachable (5xx or 429), the site is not crawled at all.
+- At most **1 request per second per host name** (e.g. `www.example.com.tr`); `Crawl-delay` and `Request-rate` are honoured. If the requested delay is longer than 60 seconds, the site is not crawled.
+- Stores no cookies and never logs in; every request is independent.
 - Skips sites that show a CAPTCHA, Cloudflare challenge or similar bot protection — it never tries to bypass them, rotate IPs or disguise itself.
 - Collects **no personal data** (no reviewer names, profiles or e-mail addresses; only aggregate rating and review count).
 - Raw page content is stored for analysis only and is never published or shared.
